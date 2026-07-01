@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baroleando · Panel</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { background: var(--oscuro); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .panel { background: var(--crema); border: 1px solid var(--borde); border-radius: 4px; padding: 2rem; width: 100%; max-width: 560px; }
+    .panel h1 { font-family: var(--font-h); font-size: 1.4rem; margin-bottom: 0.25rem; }
+    .panel p.sub { font-size: 0.75rem; letter-spacing: 2px; color: var(--muted); margin-bottom: 1.5rem; text-transform: uppercase; }
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--borde); flex-wrap: wrap; }
+    .tab { padding: 0.5rem 1rem; font-family: var(--font-b); font-size: 0.8rem; letter-spacing: 1px; cursor: pointer; border: none; background: none; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .tab.activo { color: var(--rojo); border-bottom-color: var(--rojo); }
+    .seccion-form { display: none; }
+    .seccion-form.activo { display: block; }
+    label { display: block; font-size: 0.75rem; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; margin-bottom: 0.3rem; margin-top: 1rem; }
+    input[type=text], input[type=email], input[type=file], select, textarea {
+      width: 100%; border: 1px solid var(--borde); background: var(--fondo);
+      padding: 0.6rem 0.75rem; font-family: var(--font-b); font-size: 0.9rem;
+      color: var(--texto); border-radius: 2px;
+    }
+    textarea { height: 120px; resize: vertical; }
+    .btn-pub { margin-top: 1.25rem; background: var(--rojo); color: var(--crema); border: none; padding: 0.65rem 2rem; font-family: var(--font-b); font-size: 0.85rem; letter-spacing: 1px; cursor: pointer; border-radius: 2px; width: 100%; }
+    .btn-pub:hover { background: #a04520; }
+    .btn-pub:disabled { opacity: 0.6; cursor: wait; }
+    .msg { margin-top: 0.75rem; font-size: 0.85rem; color: var(--rojo); display: none; }
+    .msg.ok { color: #3a7a3a; }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div class="panel" id="login-panel">
+    <h1>Baroleando</h1>
+    <p class="sub">Panel de publicación</p>
+    <label>Contraseña</label>
+    <!-- ⚠️ IMPORTANTE: cambiar esta contraseña antes de subir a GitHub
+         Mover a variable de entorno en Netlify si es posible -->
+    <input type="password" id="pass-input" placeholder="••••••••" onkeydown="if(event.key==='Enter') login()">
+    <button class="btn-pub" onclick="login()">Entrar</button>
+    <p class="msg" id="login-error">Contraseña incorrecta.</p>
+  </div>
+
+  <!-- PANEL PRINCIPAL -->
+  <div class="panel" id="panel-principal" style="display:none; max-width:580px">
+    <h1>Publicar contenido</h1>
+    <p class="sub">Baroleando · Fernando Carral</p>
+
+    <div class="tabs">
+      <button class="tab activo" onclick="tab(this,'form-post')">Bitácora</button>
+      <button class="tab" onclick="tab(this,'form-foto')">Foto</button>
+      <button class="tab" onclick="tab(this,'form-dibujo')">Dibujo</button>
+      <button class="tab" onclick="tab(this,'form-curiosidad')">Curiosidad</button>
+    </div>
+
+    <!-- BITÁCORA -->
+    <div class="seccion-form activo" id="form-post">
+      <label>Título</label>
+      <input type="text" id="post-titulo" placeholder="Ej: El túnel del tiempo">
+      <label>Categoría</label>
+      <input type="text" id="post-categoria" placeholder="Ej: Restauración · Hallazgo · Historia">
+      <label>Resumen (se muestra en la home)</label>
+      <textarea id="post-resumen" placeholder="Dos o tres líneas..."></textarea>
+      <label>Texto completo</label>
+      <textarea id="post-texto" placeholder="El texto completo..." style="height:180px"></textarea>
+      <label>Imagen (opcional) — se sube a Cloudinary</label>
+      <input type="file" id="post-imagen" accept="image/*">
+      <button class="btn-pub" id="btn-post" onclick="publicarPost()">Publicar en bitácora</button>
+      <p class="msg" id="msg-post"></p>
+    </div>
+
+    <!-- FOTO -->
+    <div class="seccion-form" id="form-foto">
+      <label>Foto — se sube a Cloudinary</label>
+      <input type="file" id="foto-archivo" accept="image/*">
+      <label>Descripción</label>
+      <input type="text" id="foto-desc" placeholder="Ej: Cúpula interior, 2023">
+      <button class="btn-pub" id="btn-foto" onclick="publicarFoto()">Subir foto a la galería</button>
+      <p class="msg" id="msg-foto"></p>
+    </div>
+
+    <!-- DIBUJO -->
+    <div class="seccion-form" id="form-dibujo">
+      <label>Imagen del dibujo — se sube a Cloudinary</label>
+      <input type="file" id="dibujo-archivo" accept="image/*">
+      <label>Título</label>
+      <input type="text" id="dibujo-titulo" placeholder="Ej: Sección transversal torre">
+      <label>Autor</label>
+      <input type="text" id="dibujo-autor" placeholder="Ej: Mario Palanti · Fernando Carral">
+      <label>Descripción</label>
+      <input type="text" id="dibujo-desc" placeholder="Año, técnica, contexto...">
+      <button class="btn-pub" id="btn-dibujo" onclick="publicarDibujo()">Subir a la planoteca</button>
+      <p class="msg" id="msg-dibujo"></p>
+    </div>
+
+    <!-- CURIOSIDAD -->
+    <div class="seccion-form" id="form-curiosidad">
+      <label>Categoría</label>
+      <select id="curiosidad-tipo">
+        <option>Dato técnico</option>
+        <option>Libro</option>
+        <option>Reloj</option>
+        <option>Hallazgo</option>
+        <option>Historia</option>
+        <option>Otro</option>
+      </select>
+      <label>Texto</label>
+      <textarea id="curiosidad-texto" placeholder="La nota corta, dato o curiosidad..."></textarea>
+      <label>Imagen (opcional) — se sube a Cloudinary</label>
+      <input type="file" id="curiosidad-imagen" accept="image/*">
+      <button class="btn-pub" id="btn-curiosidad" onclick="publicarCuriosidad()">Publicar curiosidad</button>
+      <p class="msg" id="msg-curiosidad"></p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { db } from './firebase.js';
+    import { subirImagen } from './cloudinary.js';
+    import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    /* ⚠️ CONTRASEÑA: cambiar antes de subir a GitHub */
+    const PASS = "barolo1923";
+
+    window.login = function () {
+      if (document.getElementById('pass-input').value === PASS) {
+        document.getElementById('login-panel').style.display    = 'none';
+        document.getElementById('panel-principal').style.display = 'block';
+      } else {
+        document.getElementById('login-error').style.display = 'block';
+      }
+    };
+
+    window.tab = function (btn, id) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('activo'));
+      document.querySelectorAll('.seccion-form').forEach(f => f.classList.remove('activo'));
+      btn.classList.add('activo');
+      document.getElementById(id).classList.add('activo');
+    };
+
+    function mostrarMsg(id, texto, ok) {
+      const el = document.getElementById(id);
+      el.textContent = texto;
+      el.className = 'msg' + (ok ? ' ok' : '');
+      el.style.display = 'block';
+    }
+
+    function setBtn(id, cargando) {
+      const btn = document.getElementById(id);
+      btn.disabled = cargando;
+      btn.textContent = cargando ? 'Subiendo...' : btn.dataset.label || btn.textContent;
+    }
+
+    window.publicarPost = async function () {
+      const titulo    = document.getElementById('post-titulo').value.trim();
+      const categoria = document.getElementById('post-categoria').value.trim();
+      const resumen   = document.getElementById('post-resumen').value.trim();
+      const texto     = document.getElementById('post-texto').value.trim();
+      if (!titulo || !texto) { mostrarMsg('msg-post', 'Título y texto son obligatorios.'); return; }
+      setBtn('btn-post', true);
+      const imagen = await subirImagen('post-imagen');
+      await addDoc(collection(db, 'posts'), { titulo, categoria, resumen, texto, imagen, fecha: serverTimestamp() });
+      setBtn('btn-post', false);
+      mostrarMsg('msg-post', '✓ Publicado en la bitácora.', true);
+    };
+
+    window.publicarFoto = async function () {
+      setBtn('btn-foto', true);
+      const url = await subirImagen('foto-archivo');
+      if (!url) { mostrarMsg('msg-foto', 'Elegí una foto primero.'); setBtn('btn-foto', false); return; }
+      const desc = document.getElementById('foto-desc').value.trim();
+      await addDoc(collection(db, 'galeria'), { url, desc, fecha: serverTimestamp() });
+      setBtn('btn-foto', false);
+      mostrarMsg('msg-foto', '✓ Foto subida a la galería.', true);
+    };
+
+    window.publicarDibujo = async function () {
+      setBtn('btn-dibujo', true);
+      const url = await subirImagen('dibujo-archivo');
+      if (!url) { mostrarMsg('msg-dibujo', 'Elegí una imagen primero.'); setBtn('btn-dibujo', false); return; }
+      const titulo = document.getElementById('dibujo-titulo').value.trim();
+      const autor  = document.getElementById('dibujo-autor').value.trim();
+      const desc   = document.getElementById('dibujo-desc').value.trim();
+      await addDoc(collection(db, 'planoteca'), { url, titulo, autor, desc, fecha: serverTimestamp() });
+      setBtn('btn-dibujo', false);
+      mostrarMsg('msg-dibujo', '✓ Dibujo subido a la planoteca.', true);
+    };
+
+    window.publicarCuriosidad = async function () {
+      const texto = document.getElementById('curiosidad-texto').value.trim();
+      if (!texto) { mostrarMsg('msg-curiosidad', 'Escribí la curiosidad primero.'); return; }
+      setBtn('btn-curiosidad', true);
+      const tipo   = document.getElementById('curiosidad-tipo').value;
+      const imagen = await subirImagen('curiosidad-imagen');
+      await addDoc(collection(db, 'curiosidades'), { tipo, texto, imagen, fecha: serverTimestamp() });
+      setBtn('btn-curiosidad', false);
+      mostrarMsg('msg-curiosidad', '✓ Curiosidad publicada.', true);
+    };
+  </script>
+
+</body>
+</html>

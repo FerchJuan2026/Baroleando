@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baroleando · Fernando Carral · Palacio Barolo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="logo">
+      ☀ Baroleando
+      <span>Fernando Carral · Palacio Barolo</span>
+    </div>
+    <nav>
+      <ul class="site-nav">
+        <li><a href="#bitacora">Bitácora</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#planoteca">Planoteca</a></li>
+        <li><a href="#curiosidades">Curiosidades</a></li>
+        <li><a href="#visitas">Visitas</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-eyebrow">Buenos Aires · 1923</div>
+    <h1>El Faro que volvió a brillar</h1>
+    <p>Recorridos técnicos por el primer rascacielos de Latinoamérica, guiados por su responsable de restauración.</p>
+    <a href="#visitas" class="btn-reservar">Reservar visita del domingo</a>
+  </section>
+
+  <div class="ornamento">✦ ✦ ✦</div>
+
+  <!-- BITÁCORA -->
+  <p class="sec-label" id="bitacora">Bitácora</p>
+  <div class="main-grid" id="posts-container">
+    <!-- Los posts se cargan desde Firebase via main.js -->
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECCIONES: GALERÍA / PLANOTECA / CURIOSIDADES -->
+  <div class="secciones-grid">
+
+    <div class="card-seccion" id="galeria">
+      <!-- Foto de archivo: Av. de Mayo 1929 · Wikimedia Commons · dominio público -->
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Buenos_Aires_-_Monserrat_-_Avenida_de_Mayo_en_1929.jpg/640px-Buenos_Aires_-_Monserrat_-_Avenida_de_Mayo_en_1929.jpg"
+           alt="Avenida de Mayo 1929" loading="lazy">
+      <div class="card-seccion-body">
+        <h3>Galería</h3>
+        <p>Fotos subidas por Fernando</p>
+      </div>
+    </div>
+
+    <div class="card-seccion" id="planoteca">
+      <!-- Foto de archivo: Palacio Barolo fachada · Wikimedia Commons · dominio público -->
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Palacio_Barolo_-_Buenos_Aires.jpg/640px-Palacio_Barolo_-_Buenos_Aires.jpg"
+           alt="Palacio Barolo fachada" loading="lazy">
+      <div class="card-seccion-body">
+        <h3>Planoteca</h3>
+        <p>Dibujos técnicos y planos</p>
+      </div>
+    </div>
+
+    <div class="card-seccion" id="curiosidades">
+      <!-- Foto de archivo: Av. de Mayo carnaval 1922 · Wikimedia Commons · dominio público -->
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Buenos_Aires_-_Avenida_de_Mayo_-_Iluminaci%C3%B3n_para_el_carnaval_de_1922.jpg/640px-Buenos_Aires_-_Avenida_de_Mayo_-_Iluminaci%C3%B3n_para_el_carnaval_de_1922.jpg"
+           alt="Avenida de Mayo carnaval 1922" loading="lazy">
+      <div class="card-seccion-body">
+        <h3>Curiosidades</h3>
+        <p>Datos, libros, relojes, hallazgos</p>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- VIDEOS -->
+  <p class="sec-label">Videos</p>
+  <div class="lista-links">
+    <div class="lista-item">
+      <span class="lista-icon">▶</span>
+      <a href="https://youtu.be/O6ZgUFJ0Phg" target="_blank">Dentro del reflector restaurado</a>
+    </div>
+    <div class="lista-item">
+      <span class="lista-icon">▶</span>
+      <a href="https://www.youtube.com/watch?v=kILXhwz3u9Q" target="_blank">Fernando Carral en el Barolo</a>
+    </div>
+    <div class="lista-item">
+      <span class="lista-icon">▶</span>
+      <a href="https://www.youtube.com/watch?v=wWgDqtatoAs" target="_blank">El faro y su historia</a>
+    </div>
+    <div class="lista-item">
+      <span class="lista-icon">▶</span>
+      <a href="https://www.youtube.com/watch?v=OS1-EsAW5hc" target="_blank">Restauración del Palacio Barolo</a>
+    </div>
+  </div>
+
+  <hr class="divider" style="margin-top:1rem">
+
+  <!-- NOTAS DE PRENSA -->
+  <p class="sec-label">Notas de prensa</p>
+  <div class="lista-links">
+    <div class="lista-item">
+      <span class="lista-icon">📰</span>
+      <a href="https://turismo.buenosaires.gob.ar/es/article/conocé-al-arquitecto-que-renueva-el-edificio-que-lo-inspiró" target="_blank">Gobierno de CABA · El arquitecto que renueva el edificio que lo inspiró</a>
+    </div>
+    <div class="lista-item">
+      <span class="lista-icon">📰</span>
+      <a href="https://www.lanacion.com.ar/la-nacion-revista/cumplira-cien-anos-un-palacio-vertical-y-un-faro-en-medio-de-la-ciudad-que-solo-puede-encenderse-15-nid09052022/" target="_blank">La Nación · Un palacio vertical y un faro en medio de la ciudad</a>
+    </div>
+    <div class="lista-item">
+      <span class="lista-icon">📰</span>
+      <a href="https://www.clarin.com/ciudades/nuevos-secretos-palacio-barolo-forma-diferente-ver-primer-rascacielos-latinoamerica_0_rLEVt9d1vE.html" target="_blank">Clarín · Nuevos secretos del Palacio Barolo</a>
+    </div>
+    <div class="lista-item">
+      <span class="lista-icon">📰</span>
+      <a href="https://www.elobservador.com.uy/cultura-y-espectaculos/palacio-salvo-el-arquitecto-que-busca-un-faro-hace-15-anos-el-nuevo-proyecto-n6027974" target="_blank">El Observador · El arquitecto que busca un faro hace 15 años</a>
+    </div>
+  </div>
+
+  <!-- VISITAS -->
+  <hr class="divider" style="margin-top:1rem">
+  <p class="sec-label" id="visitas">Visitas guiadas</p>
+  <div style="padding:0 1.5rem 1rem; font-size:0.9rem; line-height:1.8; color:var(--texto)">
+    <p>Recorridos técnicos todos los <strong>domingos por la mañana</strong>. Palacio Barolo, piso 19. Av. de Mayo 1370, Buenos Aires.</p>
+    <p style="margin-top:0.5rem">Consultas e inscripción: <a href="mailto:">contacto@baroleando.com</a></p>
+  </div>
+
+  <!-- COMENTARIOS -->
+  <hr class="divider">
+  <div class="comentarios">
+    <h2>Comentarios y consultas</h2>
+
+    <div id="comentarios-lista">
+      <!-- Se cargan desde Firebase via main.js -->
+    </div>
+
+    <div class="form-comentario">
+      <input type="text" id="nombre-comentario" placeholder="Tu nombre">
+      <textarea id="texto-comentario" placeholder="Dejá tu comentario o consulta..."></textarea>
+      <button class="btn-comentar" onclick="publicarComentario()">Publicar</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <span>Palacio Barolo · Piso 19 · Domingos por la mañana</span>
+    <a class="footer-ig" href="https://instagram.com/carral.f" target="_blank">📷 @carral.f</a>
+  </footer>
+
+  <script src="firebase.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
